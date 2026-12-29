@@ -1,3 +1,8 @@
+# مستندات UML پروژه UniPlan
+
+## 1. نمودار موردکاربرد (Use Case Diagram)
+
+```plantuml
 @startuml
 title نمودار موردکاربرد - UniPlan
 left to right direction
@@ -6,31 +11,31 @@ actor "مهمان" as Guest
 actor "دانشجو" as Student
 
 rectangle "UniPlan" {
-usecase "ثبت‌نام" as UC_REG
-usecase "ورود" as UC_LOGIN
-usecase "خروج" as UC_LOGOUT
-usecase "ویرایش پروفایل" as UC_PROFILE
+    usecase "ثبت‌نام" as UC_REG
+    usecase "ورود" as UC_LOGIN
+    usecase "خروج" as UC_LOGOUT
+    usecase "ویرایش پروفایل" as UC_PROFILE
 
-usecase "مدیریت دروس" as UC_COURSE
-usecase "جستجوی دروس" as UC_SEARCH
+    usecase "مدیریت دروس" as UC_COURSE
+    usecase "جستجوی دروس" as UC_SEARCH
 
-usecase "مدیریت جلسات کلاس" as UC_SESSION
-usecase "افزودن جلسه کلاس" as UC_ADD
-usecase "ویرایش جلسه کلاس" as UC_EDIT
-usecase "بررسی تداخل زمانی" as UC_CONFLICT
-usecase "مشاهده برنامه هفتگی" as UC_WEEK
-usecase "مشاهده تقویم تحصیلی" as UC_CAL
-usecase "مشاهده داشبورد" as UC_DASH
+    usecase "مدیریت جلسات کلاس" as UC_SESSION
+    usecase "افزودن جلسه کلاس" as UC_ADD
+    usecase "ویرایش جلسه کلاس" as UC_EDIT
+    usecase "بررسی تداخل زمانی" as UC_CONFLICT
+    usecase "مشاهده برنامه هفتگی" as UC_WEEK
+    usecase "مشاهده تقویم تحصیلی" as UC_CAL
+    usecase "مشاهده داشبورد" as UC_DASH
 
-usecase "مدیریت تکالیف" as UC_ASG
-usecase "مدیریت امتحانات" as UC_EXM
-usecase "ایجاد یادآوری خودکار" as UC_REM
-usecase "تنظیم زمان یادآوری" as UC_REMSET
-usecase "مشاهده اعلان‌ها" as UC_NOTIF
+    usecase "مدیریت تکالیف" as UC_ASG
+    usecase "مدیریت امتحانات" as UC_EXM
+    usecase "ایجاد یادآوری خودکار" as UC_REM
+    usecase "تنظیم زمان یادآوری" as UC_REMSET
+    usecase "مشاهده اعلان‌ها" as UC_NOTIF
 
-usecase "ثبت نمرات" as UC_GRADE
-usecase "محاسبه معدل" as UC_GPA
-usecase "مشاهده گزارش پیشرفت" as UC_REPORT
+    usecase "ثبت نمرات" as UC_GRADE
+    usecase "محاسبه معدل" as UC_GPA
+    usecase "مشاهده گزارش پیشرفت" as UC_REPORT
 }
 
 Guest --> UC_REG
@@ -64,158 +69,162 @@ UC_GRADE ..> UC_GPA : <<include>>
 UC_DASH ..> UC_GPA : <<include>>
 
 @enduml
+```
 
+## 2. نمودار کلاس (Class Diagram)
+
+```plantuml
 @startuml
 title نمودار کلاس - UniPlan
 skinparam classAttributeIconSize 0
 hide empty members
 
 enum WeekDay {
-SATURDAY
-SUNDAY
-MONDAY
-TUESDAY
-WEDNESDAY
-THURSDAY
+    SATURDAY
+    SUNDAY
+    MONDAY
+    TUESDAY
+    WEDNESDAY
+    THURSDAY
 }
 
 enum Priority {
-LOW
-MEDIUM
-HIGH
+    LOW
+    MEDIUM
+    HIGH
 }
 
 enum AssignmentStatus {
-NOT_DONE
-IN_PROGRESS
-DONE
+    NOT_DONE
+    IN_PROGRESS
+    DONE
 }
 
 enum ExamType {
-MIDTERM
-FINAL
-QUIZ
+    MIDTERM
+    FINAL
+    QUIZ
 }
 
 enum ReminderOffset {
-ONE_WEEK
-THREE_DAYS
-ONE_DAY
-ONE_HOUR
+    ONE_WEEK
+    THREE_DAYS
+    ONE_DAY
+    ONE_HOUR
 }
 
 class User {
--id: int
--firstName: String
--lastName: String
--email: String
--passwordHash: String
--defaultReminderOffsets: ReminderOffset [*]
-+register()
-+login()
-+logout()
-+updateProfile()
+    -id: int
+    -firstName: String
+    -lastName: String
+    -email: String
+    -passwordHash: String
+    -defaultReminderOffsets: ReminderOffset [*]
+    +register()
+    +login()
+    +logout()
+    +updateProfile()
 }
 
 class Course {
--id: int
--name: String
--code: String
--credits: int
--instructor: String
--term: String
+    -id: int
+    -name: String
+    -code: String
+    -credits: int
+    -instructor: String
+    -term: String
 }
 
 class ClassSession {
--id: int
--dayOfWeek: WeekDay
--startTime: Time
--endTime: Time
--location: String
-+overlapsWith(other: ClassSession): boolean
+    -id: int
+    -dayOfWeek: WeekDay
+    -startTime: Time
+    -endTime: Time
+    -location: String
+    +overlapsWith(other: ClassSession): boolean
 }
 
 interface Remindable {
-+getTargetDateTime(): DateTime
+    +getTargetDateTime(): DateTime
 }
 
 class Assignment {
--id: int
--title: String
--description: String
--dueDateTime: DateTime
--priority: Priority
--status: AssignmentStatus
-+changeStatus(status: AssignmentStatus)
-+isOverdue(): boolean
+    -id: int
+    -title: String
+    -description: String
+    -dueDateTime: DateTime
+    -priority: Priority
+    -status: AssignmentStatus
+    +changeStatus(status: AssignmentStatus)
+    +isOverdue(): boolean
 }
 
 class Exam {
--id: int
--type: ExamType
--date: Date
--startTime: Time
--duration: Duration
--location: String
--topics: String
+    -id: int
+    -type: ExamType
+    -date: Date
+    -startTime: Time
+    -duration: Duration
+    -location: String
+    -topics: String
 }
 
 class Reminder {
--id: int
--offset: ReminderOffset
-+getTriggerTime(): DateTime
-+reschedule()
-+cancel()
+    -id: int
+    -offset: ReminderOffset
+    +getTriggerTime(): DateTime
+    +reschedule()
+    +cancel()
 }
 
 class Notification {
--id: int
--message: String
--createdAt: DateTime
--isRead: boolean
+    -id: int
+    -message: String
+    -createdAt: DateTime
+    -isRead: boolean
 }
 
 class Grade {
--value: Decimal
-+isValid(): boolean
+    -value: Decimal
+    +isValid(): boolean
 }
 
 class GpaCalculator <<service>> {
-+calculateTermGpa(user: User, term: String): Decimal
-+calculateCumulativeGpa(user: User): Decimal
+    +calculateTermGpa(user: User, term: String): Decimal
+    +calculateCumulativeGpa(user: User): Decimal
 }
 
 class ScheduleConflictChecker <<service>> {
-+findConflicts(session: ClassSession): ClassSession [*]
+    +findConflicts(session: ClassSession): ClassSession [*]
 }
 
 class CalendarService <<service>> {
-+getMonthlyEvents(user: User, month: Date)
-+getWeeklyEvents(user: User, week: Date)
+    +getMonthlyEvents(user: User, month: Date)
+    +getWeeklyEvents(user: User, week: Date)
 }
 
 class DashboardService <<service>> {
-+getTodayClasses(user: User): ClassSession [*]
-+getNearestDeadlines(user: User, count: int): Remindable [*]
-+getGpaInformation(user: User)
+    +getTodayClasses(user: User): ClassSession [*]
+    +getNearestDeadlines(user: User, count: int): Remindable [*]
+    +getGpaInformation(user: User)
 }
 
 class ReportService <<service>> {
-+getProgressReport(user: User)
+    +getProgressReport(user: User)
 }
 
-User "1" _-- "0.._" Course
-User "1" _-- "0.._" Notification
+User "1" *-- "0..*" Course
+User "1" *-- "0..*" Notification
 
-Course "1" _-- "0.._" ClassSession
-Course "1" _-- "0.._" Assignment
-Course "1" _-- "0.._" Exam
+Course "1" *-- "0..*" ClassSession
+Course "1" *-- "0..*" Assignment
+Course "1" *-- "0..*" Exam
 Course "1" -- "0..1" Grade
 
 Assignment ..|> Remindable
 Exam ..|> Remindable
 
-Remindable "1" <-- "0..\*" Reminder
+Remindable "1" <-- "0..*" Reminder
 Reminder "1" --> "0..1" Notification
 
 Assignment --> Priority
@@ -235,7 +244,11 @@ DashboardService ..> Remindable
 DashboardService ..> GpaCalculator
 
 @enduml
+```
 
+## 3. نمودار توالی - ثبت‌نام و ورود (Sequence Diagram)
+
+```plantuml
 @startuml
 title نمودار توالی - ثبت‌نام و ورود
 
@@ -245,48 +258,51 @@ participant "سرویس حساب کاربری" as Acc
 database "پایگاه داده" as DB
 
 group ثبت‌نام
-Guest -> UI : ارسال اطلاعات ثبت‌نام
-UI -> Acc : register()
-Acc -> Acc : اعتبارسنجی رمز عبور
+    Guest -> UI : ارسال اطلاعات ثبت‌نام
+    UI -> Acc : register()
+    Acc -> Acc : اعتبارسنجی رمز عبور
 
-alt رمز عبور نامعتبر
-Acc --> UI : خطای اعتبارسنجی
-UI --> Guest : نمایش خطا
-else رمز عبور معتبر
-Acc -> DB : جستجوی ایمیل
-DB --> Acc : نتیجه جستجو
+    alt رمز عبور نامعتبر
+        Acc --> UI : خطای اعتبارسنجی
+        UI --> Guest : نمایش خطا
+    else رمز عبور معتبر
+        Acc -> DB : جستجوی ایمیل
+        DB --> Acc : نتیجه جستجو
 
-    alt ایمیل تکراری
-      Acc --> UI : خطای ایمیل تکراری
-      UI --> Guest : نمایش خطا
-    else ایمیل جدید
-      Acc -> Acc : هش کردن رمز عبور
-      Acc -> DB : ذخیره کاربر
-      DB --> Acc : تأیید ذخیره
-      Acc --> UI : ثبت‌نام موفق
-      UI --> Guest : نمایش پیام موفقیت
+        alt ایمیل تکراری
+            Acc --> UI : خطای ایمیل تکراری
+            UI --> Guest : نمایش خطا
+        else ایمیل جدید
+            Acc -> Acc : هش کردن رمز عبور
+            Acc -> DB : ذخیره کاربر
+            DB --> Acc : تأیید ذخیره
+            Acc --> UI : ثبت‌نام موفق
+            UI --> Guest : نمایش پیام موفقیت
+        end
     end
-
-end
 end
 
 group ورود
-Guest -> UI : ارسال ایمیل و رمز عبور
-UI -> Acc : login()
-Acc -> DB : جستجوی کاربر
-DB --> Acc : اطلاعات کاربر
+    Guest -> UI : ارسال ایمیل و رمز عبور
+    UI -> Acc : login()
+    Acc -> DB : جستجوی کاربر
+    DB --> Acc : اطلاعات کاربر
 
-alt اطلاعات صحیح
-Acc --> UI : ورود موفق
-UI --> Guest : انتقال به داشبورد
-else اطلاعات نادرست
-Acc --> UI : ورود ناموفق
-UI --> Guest : نمایش خطا
-end
+    alt اطلاعات صحیح
+        Acc --> UI : ورود موفق
+        UI --> Guest : انتقال به داشبورد
+    else اطلاعات نادرست
+        Acc --> UI : ورود ناموفق
+        UI --> Guest : نمایش خطا
+    end
 end
 
 @enduml
+```
 
+## 4. نمودار توالی - افزودن جلسه کلاس
+
+```plantuml
 @startuml
 title نمودار توالی - افزودن جلسه کلاس
 
@@ -304,31 +320,35 @@ DB --> Chk : جلسات موجود
 Chk --> Sch : جلسات متداخل
 
 alt بدون تداخل
-Sch -> DB : ذخیره جلسه
-DB --> Sch : تأیید ذخیره
-Sch --> UI : افزودن موفق
-UI --> Student : نمایش برنامه به‌روز
+    Sch -> DB : ذخیره جلسه
+    DB --> Sch : تأیید ذخیره
+    Sch --> UI : افزودن موفق
+    UI --> Student : نمایش برنامه به‌روز
 
 else وجود تداخل
-Sch --> UI : ارسال هشدار تداخل
-UI --> Student : نمایش نام دروس متداخل
+    Sch --> UI : ارسال هشدار تداخل
+    UI --> Student : نمایش نام دروس متداخل
 
-alt تأیید دانشجو
-Student -> UI : تأیید افزودن
-UI -> Sch : addSession(confirmed)
-Sch -> DB : ذخیره جلسه
-DB --> Sch : تأیید ذخیره
-Sch --> UI : افزودن موفق
-UI --> Student : نمایش برنامه به‌روز
+    alt تأیید دانشجو
+        Student -> UI : تأیید افزودن
+        UI -> Sch : addSession(confirmed)
+        Sch -> DB : ذخیره جلسه
+        DB --> Sch : تأیید ذخیره
+        Sch --> UI : افزودن موفق
+        UI --> Student : نمایش برنامه به‌روز
 
-else انصراف دانشجو
-Student -> UI : لغو عملیات
-UI --> Student : جلسه ذخیره نشد
-end
+    else انصراف دانشجو
+        Student -> UI : لغو عملیات
+        UI --> Student : جلسه ذخیره نشد
+    end
 end
 
 @enduml
+```
 
+## 5. نمودار توالی - ایجاد تکلیف
+
+```plantuml
 @startuml
 title نمودار توالی - ایجاد تکلیف
 
@@ -343,29 +363,33 @@ UI -> Asg : createAssignment()
 Asg -> Asg : اعتبارسنجی اطلاعات
 
 alt اطلاعات نامعتبر
-Asg --> UI : خطای اعتبارسنجی
-UI --> Student : نمایش خطا
+    Asg --> UI : خطای اعتبارسنجی
+    UI --> Student : نمایش خطا
 
 else اطلاعات معتبر
-Asg -> DB : ذخیره تکلیف با وضعیت انجام‌نشده
-DB --> Asg : تأیید ذخیره
+    Asg -> DB : ذخیره تکلیف با وضعیت انجام‌نشده
+    DB --> Asg : تأیید ذخیره
 
-Asg -> Rem : ایجاد یادآوری‌ها
-Rem -> DB : دریافت تنظیمات یادآوری دانشجو
-DB --> Rem : زمان‌های یادآوری
+    Asg -> Rem : ایجاد یادآوری‌ها
+    Rem -> DB : دریافت تنظیمات یادآوری دانشجو
+    DB --> Rem : زمان‌های یادآوری
 
-loop برای هر زمان یادآوری
-Rem -> DB : ذخیره یادآوری
-DB --> Rem : تأیید ذخیره
-end
+    loop برای هر زمان یادآوری
+        Rem -> DB : ذخیره یادآوری
+        DB --> Rem : تأیید ذخیره
+    end
 
-Rem --> Asg : یادآوری‌ها ایجاد شدند
-Asg --> UI : تکلیف ایجاد شد
-UI --> Student : نمایش تکلیف
+    Rem --> Asg : یادآوری‌ها ایجاد شدند
+    Asg --> UI : تکلیف ایجاد شد
+    UI --> Student : نمایش تکلیف
 end
 
 @enduml
+```
 
+## 6. نمودار توالی - ثبت نمره و محاسبه معدل
+
+```plantuml
 @startuml
 title نمودار توالی - ثبت نمره و محاسبه معدل
 
@@ -379,29 +403,33 @@ Student -> UI : وارد کردن نمره درس
 UI -> GS : recordGrade()
 
 alt نمره خارج از بازه ۰ تا ۲۰ یا بیش از دو رقم اعشار
-GS --> UI : خطای اعتبارسنجی
-UI --> Student : نمایش خطا
+    GS --> UI : خطای اعتبارسنجی
+    UI --> Student : نمایش خطا
 
 else نمره معتبر
-GS -> DB : ذخیره نمره
-DB --> GS : تأیید ذخیره
+    GS -> DB : ذخیره نمره
+    DB --> GS : تأیید ذخیره
 
-GS -> Calc : محاسبه معدل ترم
-Calc -> DB : دریافت دروس نمره‌دار ترم
-DB --> Calc : اطلاعات دروس
-Calc --> GS : معدل ترم
+    GS -> Calc : محاسبه معدل ترم
+    Calc -> DB : دریافت دروس نمره‌دار ترم
+    DB --> Calc : اطلاعات دروس
+    Calc --> GS : معدل ترم
 
-GS -> Calc : محاسبه معدل کل
-Calc -> DB : دریافت دروس نمره‌دار
-DB --> Calc : اطلاعات دروس
-Calc --> GS : معدل کل
+    GS -> Calc : محاسبه معدل کل
+    Calc -> DB : دریافت دروس نمره‌دار
+    DB --> Calc : اطلاعات دروس
+    Calc --> GS : معدل کل
 
-GS --> UI : معدل‌های به‌روز
-UI --> Student : نمایش معدل‌ها
+    GS --> UI : معدل‌های به‌روز
+    UI --> Student : نمایش معدل‌ها
 end
 
 @enduml
+```
 
+## 7. نمودار توالی - اعلان یادآوری
+
+```plantuml
 @startuml
 title نمودار توالی - اعلان یادآوری
 
@@ -437,7 +465,11 @@ Rem --> UI : ارسال اعلان‌ها
 UI --> Student : نمایش اعلان‌ها
 
 @enduml
+```
 
+## 8. نمودار توالی - حذف درس
+
+```plantuml
 @startuml
 title نمودار توالی - حذف درس
 
@@ -450,28 +482,32 @@ Student -> UI : درخواست حذف درس
 UI --> Student : نمایش پیام تأیید و هشدار حذف اطلاعات وابسته
 
 alt تأیید دانشجو
-Student -> UI : تأیید حذف
-UI -> CS : deleteCourse()
+    Student -> UI : تأیید حذف
+    UI -> CS : deleteCourse()
 
-CS -> DB : حذف جلسات، تکالیف، امتحانات و نمره
-DB --> CS : تأیید حذف
+    CS -> DB : حذف جلسات، تکالیف، امتحانات و نمره
+    DB --> CS : تأیید حذف
 
-CS -> DB : لغو یادآوری‌های وابسته
-DB --> CS : تأیید لغو
+    CS -> DB : لغو یادآوری‌های وابسته
+    DB --> CS : تأیید لغو
 
-CS -> DB : حذف درس
-DB --> CS : تأیید حذف
+    CS -> DB : حذف درس
+    DB --> CS : تأیید حذف
 
-CS --> UI : حذف موفق
-UI --> Student : نمایش فهرست دروس به‌روز
+    CS --> UI : حذف موفق
+    UI --> Student : نمایش فهرست دروس به‌روز
 
 else انصراف دانشجو
-Student -> UI : لغو عملیات
-UI --> Student : درس حفظ شد
+    Student -> UI : لغو عملیات
+    UI --> Student : درس حفظ شد
 end
 
 @enduml
+```
 
+## 9. نمودار فعالیت - محاسبه معدل (Activity Diagram)
+
+```plantuml
 @startuml
 title نمودار فعالیت - محاسبه معدل
 
@@ -482,18 +518,22 @@ start
 :انتخاب دروس دارای نمره;
 
 if (آیا درس نمره‌دار وجود دارد؟) then (بله)
-:محاسبه مجموع حاصل‌ضرب نمره در واحد;
-:محاسبه مجموع واحدها;
-:معدل = مجموع حاصل‌ضرب‌ها / مجموع واحدها;
+    :محاسبه مجموع حاصل‌ضرب نمره در واحد;
+    :محاسبه مجموع واحدها;
+    :معدل = مجموع حاصل‌ضرب‌ها / مجموع واحدها;
 else (خیر)
-:معدل قابل محاسبه نیست;
+    :معدل قابل محاسبه نیست;
 endif
 
 :بازگرداندن نتیجه;
 
 stop
 @enduml
+```
 
+## 10. نمودار فعالیت - نمایش داشبورد
+
+```plantuml
 @startuml
 title نمودار فعالیت - نمایش داشبورد
 
@@ -503,16 +543,16 @@ start
 :انتقال به داشبورد;
 
 fork
-:دریافت جلسات کلاس امروز;
-:مرتب‌سازی بر اساس ساعت شروع;
+    :دریافت جلسات کلاس امروز;
+    :مرتب‌سازی بر اساس ساعت شروع;
 
 fork again
-:دریافت موعد تکالیف و امتحانات;
-:انتخاب ۵ موعد نزدیک‌تر;
-:محاسبه روزهای باقی‌مانده;
+    :دریافت موعد تکالیف و امتحانات;
+    :انتخاب ۵ موعد نزدیک‌تر;
+    :محاسبه روزهای باقی‌مانده;
 
 fork again
-:دریافت اطلاعات معدل;
+    :دریافت اطلاعات معدل;
 
 end fork
 
@@ -520,20 +560,24 @@ end fork
 
 stop
 @enduml
+```
 
+## 11. نمودار حالت - تکلیف (State Machine Diagram)
+
+```plantuml
 @startuml
 title نمودار حالت - تکلیف
 
 state Assignment {
-[*] --> NotDone
+    [*] --> NotDone
 
-NotDone --> InProgress : تغییر وضعیت توسط دانشجو
-InProgress --> Done : تغییر وضعیت توسط دانشجو
-NotDone --> Done : تغییر وضعیت توسط دانشجو
+    NotDone --> InProgress : تغییر وضعیت توسط دانشجو
+    InProgress --> Done : تغییر وضعیت توسط دانشجو
+    NotDone --> Done : تغییر وضعیت توسط دانشجو
 
-InProgress --> NotDone : تغییر وضعیت توسط دانشجو
-Done --> InProgress : تغییر وضعیت توسط دانشجو
-Done --> NotDone : تغییر وضعیت توسط دانشجو
+    InProgress --> NotDone : تغییر وضعیت توسط دانشجو
+    Done --> InProgress : تغییر وضعیت توسط دانشجو
+    Done --> NotDone : تغییر وضعیت توسط دانشجو
 }
 
 note right of Assignment
@@ -545,7 +589,11 @@ note right of Assignment
 end note
 
 @enduml
+```
 
+## 12. نمودار حالت - یادآوری
+
+```plantuml
 @startuml
 title نمودار حالت - یادآوری
 
@@ -559,7 +607,11 @@ Triggered --> [*]
 Cancelled --> [*]
 
 @enduml
+```
 
+## 13. نمودار حالت - اعلان
+
+```plantuml
 @startuml
 title نمودار حالت - اعلان
 
@@ -570,7 +622,11 @@ Unread --> Read : مشاهده اعلان توسط دانشجو
 Read --> [*]
 
 @enduml
+```
 
+## 14. نمودار مؤلفه (Component Diagram)
+
+```plantuml
 @startuml
 title نمودار مؤلفه - UniPlan
 skinparam componentStyle uml2
@@ -578,16 +634,16 @@ skinparam componentStyle uml2
 component "رابط کاربری" as UI
 
 package "مؤلفه‌های UniPlan" {
-component "مدیریت حساب کاربری" as Acc
-component "مدیریت دروس" as Crs
-component "مدیریت برنامه هفتگی" as Sch
-component "تقویم تحصیلی" as Cal
-component "داشبورد" as Dsh
-component "مدیریت تکالیف" as Asg
-component "مدیریت امتحانات" as Exm
-component "مدیریت یادآوری‌ها" as Rem
-component "مدیریت نمرات و معدل" as Grd
-component "گزارش پیشرفت" as Rpt
+    component "مدیریت حساب کاربری" as Acc
+    component "مدیریت دروس" as Crs
+    component "مدیریت برنامه هفتگی" as Sch
+    component "تقویم تحصیلی" as Cal
+    component "داشبورد" as Dsh
+    component "مدیریت تکالیف" as Asg
+    component "مدیریت امتحانات" as Exm
+    component "مدیریت یادآوری‌ها" as Rem
+    component "مدیریت نمرات و معدل" as Grd
+    component "گزارش پیشرفت" as Rpt
 }
 
 UI --> Acc
@@ -619,18 +675,27 @@ Asg ..> Rem
 Exm ..> Rem
 
 @enduml
+```
 
+## 15. نمودار استقرار (Deployment Diagram)
+
+```plantuml
 @startuml
 title نمودار استقرار - UniPlan
 
 node "دستگاه کاربر" as Client {
-artifact "مرورگر وب" as Browser
+    artifact "مرورگر وب" as Browser
 }
 
 node "سامانه UniPlan" as System {
-artifact "برنامه وب UniPlan" as WebApp
+    artifact "برنامه وب UniPlan" as WebApp
 }
 
 Browser --> WebApp : درخواست‌های وب
 
+note right of System
+پشتیبان‌گیری روزانه از پایگاه داده
+end note
+
 @enduml
+```
